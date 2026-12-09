@@ -1,0 +1,12 @@
+{
+  "name": "jenrx-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page for Jenrx, a personal health tracking companion.",
+  "scripts": {
+    "dev": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

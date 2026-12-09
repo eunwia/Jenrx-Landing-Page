@@ -10,13 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileDrawer = document.getElementById('mobileDrawer');
   const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
   
-  // APK Modal Elements
+  // APK Modal & Download Elements
   const apkTriggers = document.querySelectorAll('.btn-apk-trigger');
+  const apkDownloadLinks = document.querySelectorAll('.btn-apk-download');
   const apkModal = document.getElementById('apkModal');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
-  const waitlistForm = document.getElementById('waitlistForm');
-  const waitlistEmail = document.getElementById('waitlistEmail');
-  const formFeedback = document.getElementById('formFeedback');
 
   // Terms & Privacy Modal Elements
   const privacyTriggers = document.querySelectorAll('.btn-privacy-trigger');
@@ -111,15 +109,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 3. Interactive APK Coming Soon Modal ---
+  // --- 3. Interactive APK Modal & Direct Download ---
   const openApkModal = () => {
     if (!apkModal) return;
     apkModal.classList.add('active');
     apkModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    if (waitlistEmail) {
-      setTimeout(() => waitlistEmail.focus(), 150);
-    }
   };
 
   const closeApkModal = () => {
@@ -127,19 +122,31 @@ document.addEventListener('DOMContentLoaded', () => {
     apkModal.classList.remove('active');
     apkModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (formFeedback) formFeedback.textContent = '';
   };
+
+  const closeMobileDrawerIfOpen = () => {
+    if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+      mobileDrawer.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.children[0].style.transform = 'none';
+      mobileMenuBtn.children[1].style.transform = 'none';
+    }
+  };
+
+  apkDownloadLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileDrawerIfOpen();
+      if (apkModal && apkModal.classList.contains('active')) {
+        closeApkModal();
+      }
+      showToast('Downloading Jenrx Android APK...');
+    });
+  });
 
   apkTriggers.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      // If mobile drawer is open, close it
-      if (mobileDrawer && mobileDrawer.classList.contains('open')) {
-        mobileDrawer.classList.remove('open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.children[0].style.transform = 'none';
-        mobileMenuBtn.children[1].style.transform = 'none';
-      }
+      closeMobileDrawerIfOpen();
       openApkModal();
     });
   });
@@ -155,21 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-  // --- 4. Waitlist Form Submission ---
-  window.handleWaitlistSubmit = () => {
-    const email = waitlistEmail.value.trim();
-    if (!email) return;
-
-    formFeedback.className = 'form-feedback success';
-    formFeedback.textContent = 'You are on the early access list! We will notify you upon APK launch.';
-    waitlistEmail.value = '';
-
-    setTimeout(() => {
-      closeApkModal();
-      showToast('Added to Jenrx APK early notification list!');
-    }, 1400);
-  };
 
   // --- 5. Terms of Service & Privacy Policy Modal Logic ---
   const switchTermsTab = (tab) => {
