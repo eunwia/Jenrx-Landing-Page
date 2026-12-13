@@ -10,6 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('jenrx-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     body {
       padding-bottom: 0;
@@ -41,7 +50,7 @@
       height: 40px;
       margin-bottom: 1.75rem;
       object-fit: contain;
-      filter: brightness(1.22) drop-shadow(0 0 12px rgba(73, 98, 255, 0.45));
+      filter: var(--logo-filter);
     }
     .not-found-mascot {
       width: 110px;
@@ -59,7 +68,7 @@
       line-height: 1;
       margin-bottom: 0.75rem;
       letter-spacing: -0.04em;
-      background: linear-gradient(180deg, #ffffff 20%, #2997ff 100%);
+      background: var(--hero-gradient);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;

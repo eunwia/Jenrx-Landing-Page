@@ -15,8 +15,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Dock Elements
   const dockApkBtn = document.getElementById('dockApkBtn');
   const dockPrivacyBtn = document.getElementById('dockPrivacyBtn');
+  const dockThemeBtn = document.getElementById('dockThemeBtn');
   const dockMinimizedTray = document.getElementById('dockMinimizedTray');
   const dockSectionItems = document.querySelectorAll('.dock-item[data-dock-section]');
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
 
   // APK Modal & Download Elements
   const apkTriggers = document.querySelectorAll('.btn-apk-trigger');
@@ -77,6 +79,56 @@ document.addEventListener('DOMContentLoaded', () => {
     void dockEl.offsetWidth;
     dockEl.classList.add('dock-bounce');
   };
+
+  // --- 0. Light (Default) & Dark Mode Toggle ---
+  const applyTheme = (theme, announce = false) => {
+    const isDark = theme === 'dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+    }
+
+    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute('aria-label', label);
+      themeToggleBtn.setAttribute('title', isDark ? 'Light Mode' : 'Dark Mode');
+    }
+    if (dockThemeBtn) {
+      dockThemeBtn.setAttribute('aria-label', label);
+      dockThemeBtn.setAttribute('data-tooltip', isDark ? 'Light Mode' : 'Dark Mode');
+    }
+
+    try {
+      localStorage.setItem('jenrx-theme', isDark ? 'dark' : 'light');
+    } catch (e) {}
+
+    if (announce) {
+      showToast(isDark ? 'Dark Mode enabled' : 'Light Mode enabled');
+    }
+  };
+
+  // Sync initial button labels with applied theme (defaults to light)
+  const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(initialTheme, false);
+
+  const toggleTheme = (fromDock = false) => {
+    const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme, true);
+    if (fromDock) bounceDockItem(dockThemeBtn);
+  };
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => toggleTheme(false));
+  }
+  if (dockThemeBtn) {
+    dockThemeBtn.addEventListener('click', () => toggleTheme(true));
+  }
 
   // --- 1. Sticky Navbar, Scroll Progress & ScrollSpy (Navbar + Dock) ---
   const handleScroll = () => {
