@@ -1,6 +1,7 @@
 ﻿/**
- * Jenrx Landing Page Scripts
- * Micro-interactions, 3D Mockup Tilt, APK Modal, Terms & Privacy Dialog, and Interactive Demos
+ * Jenrx Landing Page — Apple Keynote & macOS Genie Effect Scripts
+ * Directional Dock-Targeted Genie Animations, Feature Card Minimize/Restore,
+ * 3D Hardware Tilt, APK & Privacy Modals, and Interactive Previews
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,18 +9,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-  
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+
+  // Dock Elements
+  const dockApkBtn = document.getElementById('dockApkBtn');
+  const dockPrivacyBtn = document.getElementById('dockPrivacyBtn');
+  const dockMinimizedTray = document.getElementById('dockMinimizedTray');
+  const dockSectionItems = document.querySelectorAll('.dock-item[data-dock-section]');
+
   // APK Modal & Download Elements
   const apkTriggers = document.querySelectorAll('.btn-apk-trigger');
   const apkDownloadLinks = document.querySelectorAll('.btn-apk-download');
   const apkModal = document.getElementById('apkModal');
+  const apkWindow = apkModal ? apkModal.querySelector('.genie-window') : null;
   const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalMinimizeBtn = document.getElementById('modalMinimizeBtn');
 
   // Terms & Privacy Modal Elements
   const privacyTriggers = document.querySelectorAll('.btn-privacy-trigger');
   const termsModal = document.getElementById('termsModal');
+  const termsWindow = termsModal ? termsModal.querySelector('.genie-window') : null;
   const termsCloseBtn = document.getElementById('termsCloseBtn');
+  const termsMinimizeBtn = document.getElementById('termsMinimizeBtn');
   const termsDoneBtn = document.getElementById('termsDoneBtn');
   const tabBtnPrivacy = document.getElementById('tabBtnPrivacy');
   const tabBtnTerms = document.getElementById('tabBtnTerms');
@@ -32,63 +44,91 @@ document.addEventListener('DOMContentLoaded', () => {
   const toastMessage = document.getElementById('toastMessage');
   const mockupScene = document.getElementById('mockupScene');
   const phoneDevice = document.getElementById('phoneDevice');
-  const scrollProgressBar = document.getElementById('scrollProgressBar');
-  const backToTopBtn = document.getElementById('backToTopBtn');
 
-  // --- 1. Sticky Frosted Navbar Scroll Elevation ---
-  const handleScroll = () => {
-    if (window.scrollY > 20) {
-      navbar.style.boxShadow = '0 14px 35px -8px rgba(12, 25, 46, 0.12), 0 4px 10px rgba(12, 25, 46, 0.04)';
-      navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
-    } else {
-      navbar.style.boxShadow = 'var(--shadow-md)';
-      navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.82)';
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- Helper: Compute Genie Vector toward a Target Element (Dock Icon) ---
+  const setGenieTargetVector = (sourceEl, targetEl) => {
+    if (!sourceEl) return;
+    if (!targetEl) {
+      sourceEl.style.setProperty('--genie-tx', '0px');
+      sourceEl.style.setProperty('--genie-ty', '260px');
+      return;
     }
 
-    // Reading scroll progress bar
+    const srcRect = sourceEl.getBoundingClientRect();
+    const tgtRect = targetEl.getBoundingClientRect();
+
+    const srcCenterX = srcRect.left + srcRect.width / 2;
+    const srcCenterY = srcRect.top + srcRect.height / 2;
+    const tgtCenterX = tgtRect.left + tgtRect.width / 2;
+    const tgtCenterY = tgtRect.top + tgtRect.height / 2;
+
+    const dx = Math.round(tgtCenterX - srcCenterX);
+    const dy = Math.round(tgtCenterY - srcCenterY);
+
+    sourceEl.style.setProperty('--genie-tx', `${dx}px`);
+    sourceEl.style.setProperty('--genie-ty', `${dy}px`);
+  };
+
+  const bounceDockItem = (dockEl) => {
+    if (!dockEl || prefersReducedMotion) return;
+    dockEl.classList.remove('dock-bounce');
+    void dockEl.offsetWidth;
+    dockEl.classList.add('dock-bounce');
+  };
+
+  // --- 1. Sticky Navbar, Scroll Progress & ScrollSpy (Navbar + Dock) ---
+  const handleScroll = () => {
+    if (navbar) {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }
+
     if (scrollProgressBar) {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
       scrollProgressBar.style.width = `${progress}%`;
     }
 
-    // Floating Back-to-Top Button
-    if (backToTopBtn) {
-      if (window.scrollY > 350) {
-        backToTopBtn.classList.add('visible');
-      } else {
-        backToTopBtn.classList.remove('visible');
-      }
-    }
-
-    // ScrollSpy: highlight active nav link
     const sections = ['home', 'about', 'features'];
     let current = 'home';
-    const scrollPos = window.scrollY + 200;
+    const scrollPos = window.scrollY + 240;
 
-    sections.forEach(id => {
+    sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el && scrollPos >= el.offsetTop) {
         current = id;
       }
     });
 
-    document.querySelectorAll('.nav-link').forEach(link => {
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+
+    dockSectionItems.forEach((item) => {
+      item.classList.toggle('active', item.getAttribute('data-dock-section') === current);
     });
   };
 
   window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
 
   // --- 2. Mobile Menu Drawer Toggle ---
+  const closeMobileDrawerIfOpen = () => {
+    if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+      mobileDrawer.classList.remove('open');
+      if (mobileMenuBtn) {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.children[0].style.transform = 'none';
+        mobileMenuBtn.children[1].style.transform = 'none';
+      }
+    }
+  };
+
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener('click', () => {
       const isOpen = mobileDrawer.classList.toggle('open');
-      mobileMenuBtn.setAttribute('aria-expanded', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
       if (isOpen) {
         mobileMenuBtn.children[0].style.transform = 'translateY(3.5px) rotate(45deg)';
         mobileMenuBtn.children[1].style.transform = 'translateY(-3.5px) rotate(-45deg)';
@@ -98,42 +138,80 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Close mobile drawer when clicking any nav link
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenuBtn.children[0].style.transform = 'none';
-        mobileMenuBtn.children[1].style.transform = 'none';
-      });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMobileDrawerIfOpen);
     });
   }
 
-  // --- 3. Interactive APK Modal & Direct Download ---
-  const openApkModal = () => {
-    if (!apkModal) return;
-    apkModal.classList.add('active');
-    apkModal.setAttribute('aria-hidden', 'false');
+  // --- 3. Toast Notification ---
+  let toastTimer = null;
+  const showToast = (message) => {
+    if (!toastNotification || !toastMessage) return;
+    toastMessage.textContent = message;
+    toastNotification.classList.add('active');
+
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastNotification.classList.remove('active');
+    }, 3500);
+  };
+
+  // --- 4. Genie Modal Open / Close Helpers ---
+  const openGenieModal = (backdropEl, windowEl, dockTargetEl) => {
+    if (!backdropEl || !windowEl) return;
+    backdropEl.classList.add('active');
+    backdropEl.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-  };
 
-  const closeApkModal = () => {
-    if (!apkModal) return;
-    apkModal.classList.remove('active');
-    apkModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
+    if (dockTargetEl) dockTargetEl.classList.add('active');
 
-  const closeMobileDrawerIfOpen = () => {
-    if (mobileDrawer && mobileDrawer.classList.contains('open')) {
-      mobileDrawer.classList.remove('open');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      mobileMenuBtn.children[0].style.transform = 'none';
-      mobileMenuBtn.children[1].style.transform = 'none';
+    if (!prefersReducedMotion) {
+      windowEl.classList.remove('genie-anim-out', 'genie-anim-in');
+      // Measure after backdrop becomes visible
+      requestAnimationFrame(() => {
+        setGenieTargetVector(windowEl, dockTargetEl);
+        void windowEl.offsetWidth;
+        windowEl.classList.add('genie-anim-in');
+      });
     }
   };
 
-  apkDownloadLinks.forEach(link => {
+  const closeGenieModal = (backdropEl, windowEl, dockTargetEl) => {
+    if (!backdropEl || !windowEl || !backdropEl.classList.contains('active')) return;
+
+    const finishClose = () => {
+      backdropEl.classList.remove('active');
+      backdropEl.setAttribute('aria-hidden', 'true');
+      windowEl.classList.remove('genie-anim-out', 'genie-anim-in');
+      document.body.style.overflow = '';
+      if (dockTargetEl) {
+        dockTargetEl.classList.remove('active');
+        bounceDockItem(dockTargetEl);
+      }
+    };
+
+    if (prefersReducedMotion) {
+      finishClose();
+      return;
+    }
+
+    setGenieTargetVector(windowEl, dockTargetEl);
+    windowEl.classList.remove('genie-anim-in');
+    void windowEl.offsetWidth;
+    windowEl.classList.add('genie-anim-out');
+
+    const onEnd = () => {
+      windowEl.removeEventListener('animationend', onEnd);
+      finishClose();
+    };
+    windowEl.addEventListener('animationend', onEnd);
+  };
+
+  // --- 5. APK Modal & Direct Download ---
+  const openApkModal = () => openGenieModal(apkModal, apkWindow, dockApkBtn);
+  const closeApkModal = () => closeGenieModal(apkModal, apkWindow, dockApkBtn);
+
+  apkDownloadLinks.forEach((link) => {
     link.addEventListener('click', () => {
       closeMobileDrawerIfOpen();
       if (apkModal && apkModal.classList.contains('active')) {
@@ -143,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  apkTriggers.forEach(btn => {
+  apkTriggers.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       closeMobileDrawerIfOpen();
@@ -151,20 +229,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeApkModal);
-  }
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeApkModal);
+  if (modalMinimizeBtn) modalMinimizeBtn.addEventListener('click', closeApkModal);
 
   if (apkModal) {
     apkModal.addEventListener('click', (e) => {
-      if (e.target === apkModal) {
-        closeApkModal();
-      }
+      if (e.target === apkModal) closeApkModal();
     });
   }
 
-  // --- 5. Terms of Service & Privacy Policy Modal Logic ---
+  // --- 6. Terms of Service & Privacy Policy Modal ---
   const switchTermsTab = (tab) => {
+    if (!tabBtnTerms || !tabBtnPrivacy || !panelTerms || !panelPrivacy) return;
     if (tab === 'terms') {
       tabBtnTerms.classList.add('active');
       tabBtnTerms.setAttribute('aria-selected', 'true');
@@ -188,11 +264,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const openTermsModal = (targetTab = 'privacy', scrollToId = null) => {
-    if (!termsModal) return;
     switchTermsTab(targetTab);
-    termsModal.classList.add('active');
-    termsModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    openGenieModal(termsModal, termsWindow, dockPrivacyBtn);
 
     if (scrollToId && termsScrollBody) {
       setTimeout(() => {
@@ -200,20 +273,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 100);
+      }, 150);
     } else if (termsScrollBody) {
       termsScrollBody.scrollTop = 0;
     }
   };
 
-  const closeTermsModal = () => {
-    if (!termsModal) return;
-    termsModal.classList.remove('active');
-    termsModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
+  const closeTermsModal = () => closeGenieModal(termsModal, termsWindow, dockPrivacyBtn);
 
-  privacyTriggers.forEach(btn => {
+  privacyTriggers.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const tab = btn.getAttribute('data-target-tab') || 'privacy';
@@ -223,13 +291,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (termsCloseBtn) termsCloseBtn.addEventListener('click', closeTermsModal);
+  if (termsMinimizeBtn) termsMinimizeBtn.addEventListener('click', closeTermsModal);
   if (termsDoneBtn) termsDoneBtn.addEventListener('click', closeTermsModal);
 
   if (termsModal) {
     termsModal.addEventListener('click', (e) => {
-      if (e.target === termsModal) {
-        closeTermsModal();
-      }
+      if (e.target === termsModal) closeTermsModal();
     });
   }
 
@@ -241,20 +308,103 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // --- 6. Interactive Toast Notification ---
-  let toastTimer = null;
-  const showToast = (message) => {
-    if (!toastNotification || !toastMessage) return;
-    toastMessage.textContent = message;
-    toastNotification.classList.add('active');
-    
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastNotification.classList.remove('active');
-    }, 3500);
+  // --- 7. Playable Feature Card Genie Minimize & Restore to macOS Dock ---
+  const createMinimizedDockIcon = (cardEl) => {
+    if (!dockMinimizedTray) return null;
+    const cardId = cardEl.getAttribute('data-card-id') || 'card';
+    const label = cardEl.getAttribute('data-card-label') || 'Card';
+    const initials = label
+      .split(' ')
+      .map((w) => w[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase();
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dock-item active';
+    btn.setAttribute('data-tooltip', `Restore ${label}`);
+    btn.setAttribute('aria-label', `Restore ${label}`);
+    btn.setAttribute('data-restores-card', cardId);
+    btn.innerHTML = `
+      <span class="dock-icon dock-icon-minimized">${initials}</span>
+      <span class="dock-dot"></span>
+    `;
+
+    btn.addEventListener('click', () => {
+      cardEl.classList.remove('card-minimized', 'genie-anim-out');
+      cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      if (!prefersReducedMotion) {
+        setGenieTargetVector(cardEl, btn);
+        void cardEl.offsetWidth;
+        cardEl.classList.add('genie-anim-in');
+        cardEl.addEventListener(
+          'animationend',
+          () => cardEl.classList.remove('genie-anim-in'),
+          { once: true }
+        );
+      }
+
+      btn.remove();
+      showToast(`${label} restored from Dock.`);
+    });
+
+    dockMinimizedTray.appendChild(btn);
+    return btn;
   };
 
-  // --- 7. Feature Demo Interactive Micro-actions ---
+  document.querySelectorAll('.btn-card-minimize').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cardEl = btn.closest('.feature-card');
+      if (!cardEl || cardEl.classList.contains('card-minimized')) return;
+
+      const dockBtn = createMinimizedDockIcon(cardEl);
+      const label = cardEl.getAttribute('data-card-label') || 'Feature';
+
+      if (prefersReducedMotion) {
+        cardEl.classList.add('card-minimized');
+        showToast(`${label} minimized to Dock.`);
+        return;
+      }
+
+      setGenieTargetVector(cardEl, dockBtn);
+      cardEl.classList.remove('genie-anim-in');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('genie-anim-out');
+
+      cardEl.addEventListener(
+        'animationend',
+        () => {
+          cardEl.classList.add('card-minimized');
+          cardEl.classList.remove('genie-anim-out');
+          bounceDockItem(dockBtn);
+          showToast(`${label} minimized to Dock — click its icon to restore.`);
+        },
+        { once: true }
+      );
+    });
+  });
+
+  document.querySelectorAll('.btn-card-replay').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cardEl = btn.closest('.feature-card');
+      if (!cardEl || prefersReducedMotion) return;
+
+      const featuresDock = document.querySelector('.dock-item[data-dock-section="features"]');
+      setGenieTargetVector(cardEl, featuresDock);
+      cardEl.classList.remove('genie-anim-in', 'genie-anim-out');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('genie-anim-in');
+      cardEl.addEventListener(
+        'animationend',
+        () => cardEl.classList.remove('genie-anim-in'),
+        { once: true }
+      );
+    });
+  });
+
+  // --- 8. Feature Demo Interactive Micro-actions ---
   // A) Log Now button inside Medicine Tracker preview
   const logActionBtn = document.querySelector('.btn-check-action');
   if (logActionBtn) {
@@ -270,14 +420,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // B) 3D Mouse Tilt on Mockup (Desktop only)
-  if (mockupScene && phoneDevice && window.matchMedia('(min-width: 992px)').matches) {
+  if (mockupScene && phoneDevice && window.matchMedia('(min-width: 992px)').matches && !prefersReducedMotion) {
     const wrap = document.querySelector('.hero-mockup-wrap');
     if (wrap) {
       wrap.addEventListener('mousemove', (e) => {
         const rect = wrap.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
-        
+
         const rotateY = (x / (rect.width / 2)) * 14 - 8;
         const rotateX = -(y / (rect.height / 2)) * 14 + 6;
 
@@ -290,47 +440,51 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // C) BP Interactive Bar Hover Tooltips
+  // C) BP Interactive Bar Clicks
   const chartCols = document.querySelectorAll('.chart-col');
   const systolicValues = [122, 120, 119, 118, 121, 117, 118];
   chartCols.forEach((col, idx) => {
     col.setAttribute('title', `Systolic: ${systolicValues[idx] || 118} mmHg`);
     col.addEventListener('click', () => {
-      chartCols.forEach(c => c.classList.remove('active-bar'));
+      chartCols.forEach((c) => c.classList.remove('active-bar'));
       col.classList.add('active-bar');
       const val = systolicValues[idx] || 118;
       const systEl = document.querySelector('.bp-big-number .systolic');
-      if (systEl) systEl.textContent = val;
+      if (systEl) systEl.textContent = String(val);
     });
   });
 
-  // --- 8. Scroll Reveal Observer & Back-to-Top Interaction ---
+  // --- 9. Scroll-Triggered Genie Reveal Observer & Back-to-Top ---
   document.body.classList.add('js-scroll-anim');
 
-  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
-    });
+  const revealElements = document.querySelectorAll('.genie-reveal');
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px',
+      }
+    );
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    revealElements.forEach((el) => revealObserver.observe(el));
   } else {
-    revealElements.forEach(el => el.classList.add('revealed'));
+    revealElements.forEach((el) => el.classList.add('revealed'));
   }
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
+      bounceDockItem(backToTopBtn);
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
     });
   }

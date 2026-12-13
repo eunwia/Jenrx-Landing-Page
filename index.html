@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jenrx - Personal Health & Medication Tracker</title>
-  <meta name="theme-color" content="#0052CC">
+  <title>Jenrx - Personal Health &amp; Medication Tracker</title>
+  <meta name="theme-color" content="#000000">
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jenrx - Personal Health & Medication Tracker">
+  <meta property="og:title" content="Jenrx - Personal Health &amp; Medication Tracker">
   <meta property="og:description" content="Jenrx is a personal health tracking companion. Track medications, hospital appointments, blood pressure, and medical documents with ease.">
   <meta property="og:image" content="images/logo.png">
   <!-- Twitter Card -->
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:title" content="Jenrx - Personal Health & Medication Tracker">
+  <meta property="twitter:title" content="Jenrx - Personal Health &amp; Medication Tracker">
   <meta property="twitter:description" content="Jenrx is a personal health tracking companion. Track medications, hospital appointments, blood pressure, and medical documents with ease.">
   <meta property="twitter:image" content="images/logo.png">
   <meta name="description" content="Jenrx is a personal health tracking companion. Track medications, hospital appointments, blood pressure, and medical documents with ease.">
   <link rel="icon" type="image/png" href="images/logo.png">
-  
-  <!-- Google Fonts: Plus Jakarta Sans for a clean, modern, airy, playful aesthetic -->
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans (SF Pro fallback for Apple Keynote typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Ambient Keynote Stage Backdrop -->
+  <div class="keynote-stage-glow" aria-hidden="true"></div>
+
   <!-- Top Reading Scroll Progress Bar -->
   <div class="scroll-progress-container" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
   </div>
 
-  <!-- Floating Frosted Glassmorphism Navbar -->
+  <!-- Apple Keynote Frosted Glass Navbar -->
   <header class="navbar-wrapper">
     <nav class="navbar" id="navbar" aria-label="Main Navigation">
       <a href="#home" class="nav-brand" aria-label="Jenrx Home">
@@ -46,7 +49,7 @@
 
       <div class="nav-actions">
         <a href="https://github.com/eunwia/Jenrx-Landing-Page/releases/latest/download/app-release.apk" class="btn btn-primary btn-sm btn-apk-download" id="navCtaBtn">
-          <svg class="android-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="android-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
           </svg>
           <span>Download APK</span>
@@ -58,7 +61,7 @@
       </div>
     </nav>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Mobile Navigation Drawer (Genie Animated) -->
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#home" class="mobile-nav-link">Home</a>
       <a href="#about" class="mobile-nav-link">About Jenrx</a>
@@ -72,506 +75,561 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-section" id="home">
-    <div class="container hero-container">
-      
-      <!-- Hero Left: Headline, Description & CTA -->
-      <div class="hero-content reveal reveal-left">
-        <h1 class="hero-title">Take Control of Your Health, Simply</h1>
-        <p class="hero-description">
-          A personal health companion designed to help you stay on top of daily prescriptions, upcoming hospital visits, vital blood pressure logs, and medical records—all in one space.
-        </p>
+  <main>
+    <!-- Keynote Slide 01: Hero Section -->
+    <section class="hero-section keynote-slide" id="home" data-slide="01">
+      <div class="container hero-container">
 
-        <div class="hero-cta-group">
-          <a href="https://github.com/eunwia/Jenrx-Landing-Page/releases/latest/download/app-release.apk" class="btn btn-primary btn-lg btn-apk-download" id="heroCtaBtn">
-            <svg class="android-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
-            </svg>
-            <span>Download APK</span>
-          </a>
-          <span class="hero-platform-note">Android APK • Free & Privacy-first</span>
-        </div>
-
-        <div class="hero-perks">
-          <div class="perk-item">
-            <span class="perk-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
-            <span class="perk-text">No cluttered dashboards</span>
+        <!-- Hero Left: Keynote Headline, Description & CTA -->
+        <div class="hero-content genie-reveal">
+          <div class="keynote-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Jenrx for Android</span>
           </div>
-          <div class="perk-item">
-            <span class="perk-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
-            <span class="perk-text">Private on-device storage</span>
-          </div>
-          <div class="perk-item">
-            <span class="perk-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
-            <span class="perk-text">Daily reminders</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero Right: 3D Mobile Mockup Showcase -->
-      <div class="hero-mockup-wrap reveal reveal-right">
-        <div class="mockup-scene" id="mockupScene">
-          
-          <!-- 3D Smartphone Device Mockup -->
-          <div class="phone-device" id="phoneDevice">
-            <div class="phone-outer-frame">
-              <div class="phone-speaker-notch">
-                <span class="camera-lens"></span>
-              </div>
-              <div class="phone-screen">
-                <img src="images/mobile_preview.png" alt="Jenrx Mobile App Preview" class="phone-screen-img">
-              </div>
-            </div>
-          </div>
-
-          <!-- Floating Companion Badges Layer (Positioned on the VERY TOP Layer) -->
-          <div class="floating-badges-overlay">
-            <div class="floating-badge badge-top-left">
-              <span class="badge-dot"></span>
-              <span class="badge-label">100% Med Adherence</span>
-            </div>
-
-            <div class="floating-badge badge-top-right">
-              <div class="badge-icon-wrap">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#0052CC" aria-hidden="true">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                </svg>
-              </div>
-              <div class="badge-text-group">
-                <span class="badge-title">BP 118 / 78 mmHg</span>
-                <span class="badge-caption">Optimal &amp; Stable</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- About Jenrx Section -->
-  <section class="about-section" id="about">
-    <div class="container">
-      <div class="about-header reveal">
-        <h2 class="section-title">Health tracking built for everyday intake</h2>
-        <p class="about-lead">
-          Managing medications, blood pressure records, and clinical appointments shouldn't feel like a heavy load.
-        </p>
-      </div>
-
-      <!-- Human Core Pillars (Clean, soft-shadow cards) -->
-      <div class="about-grid">
-        <div class="about-card reveal delay-100">
-          <div class="about-icon-container">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0052CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-              <line x1="9" y1="9" x2="9.01" y2="9"></line>
-              <line x1="15" y1="9" x2="15.01" y2="9"></line>
-            </svg>
-          </div>
-          <h3 class="about-card-title">Friendly & Reassuring</h3>
-          <p class="about-card-text">
-            No alarming red banners or robotic medical jargon. Jenrx greets you with warmth and helps you log your day with zero friction in under 30 seconds.
+          <h1 class="hero-title">Take Control of Your Health, Simply</h1>
+          <p class="hero-description">
+            A personal health companion designed to help you stay on top of daily prescriptions, upcoming hospital visits, vital blood pressure logs, and medical records—all in one space.
           </p>
-        </div>
 
-        <div class="about-card reveal delay-200">
-          <div class="about-icon-container">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0052CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              <line x1="12" y1="22.08" x2="12" y2="12"></line>
-            </svg>
-          </div>
-          <h3 class="about-card-title">All-in-One Clarity</h3>
-          <p class="about-card-text">
-            Stop searching through sticky notes, text messages, and paper folders. From daily pills to specialist consultations, every piece has its place.
-          </p>
-        </div>
-
-        <div class="about-card reveal delay-300">
-          <div class="about-icon-container">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0052CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-          </div>
-          <h3 class="about-card-title">Private & Local-First</h3>
-          <p class="about-card-text">
-            Your personal medical records and health readings belong strictly to you. Data is stored safely on your device with complete confidentiality.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features Grid Section -->
-  <section class="features-section" id="features">
-    <div class="container">
-      <div class="features-intro reveal">
-        <h2 class="section-title">Designed with care.</h2>
-        <p class="features-lead">
-          Four essential tools tuned to making daily wellness intuitive, clear, and dependable.
-        </p>
-      </div>
-
-      <div class="features-grid">
-        
-        <!-- Feature 1: Medicine Tracker -->
-        <article class="feature-card reveal">
-          <div class="feature-card-content">
-            <h3 class="feature-title">Medicine Tracker</h3>
-            <p class="feature-description">
-              Calendar overview for daily dosage logging. Mark daily pills with a single tap, track streaks.
-            </p>
-          </div>
-
-          <div class="feature-card-preview">
-            <!-- Interactive visual preview: Mini Calendar & Pill Log -->
-            <div class="preview-box">
-              <div class="preview-header">
-                <span class="preview-label">Daily Dosage Schedule</span>
-                <span class="preview-chip">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-                  </svg>
-                  <span>14-Day Streak</span>
-                </span>
-              </div>
-
-              <!-- Weekday strip -->
-              <div class="calendar-strip">
-                <div class="day-col completed">
-                  <span class="day-name">M</span>
-                  <span class="day-num">24</span>
-                  <span class="day-check" aria-label="Completed">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                </div>
-                <div class="day-col completed">
-                  <span class="day-name">T</span>
-                  <span class="day-num">25</span>
-                  <span class="day-check" aria-label="Completed">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                </div>
-                <div class="day-col active-today">
-                  <span class="day-name">W</span>
-                  <span class="day-num">26</span>
-                  <span class="day-dot"></span>
-                </div>
-                <div class="day-col">
-                  <span class="day-name">T</span>
-                  <span class="day-num">27</span>
-                </div>
-                <div class="day-col">
-                  <span class="day-name">F</span>
-                  <span class="day-num">28</span>
-                </div>
-                <div class="day-col">
-                  <span class="day-name">S</span>
-                  <span class="day-num">29</span>
-                </div>
-                <div class="day-col">
-                  <span class="day-name">S</span>
-                  <span class="day-num">30</span>
-                </div>
-              </div>
-
-              <!-- Medicine checklist items -->
-              <div class="med-checklist">
-                <div class="med-row taken">
-                  <div class="med-row-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052CC" stroke-width="2" aria-hidden="true">
-                      <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
-                      <path d="m8.5 8.5 7 7"/>
-                    </svg>
-                  </div>
-                  <div class="med-row-info">
-                    <span class="med-row-name">Metformin 500mg</span>
-                    <span class="med-row-sub">Morning dose • Logged 8:15 AM</span>
-                  </div>
-                  <span class="med-status-tag done">Taken</span>
-                </div>
-
-                <div class="med-row pending">
-                  <div class="med-row-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052CC" stroke-width="2" aria-hidden="true">
-                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-                    </svg>
-                  </div>
-                  <div class="med-row-info">
-                    <span class="med-row-name">Vitamin D3 Drops</span>
-                    <span class="med-row-sub">With meal • Scheduled 1:00 PM</span>
-                  </div>
-                  <button type="button" class="btn-check-action" title="Click to log dose">Log Now</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Feature 2: Hospital Appointment Tracker -->
-        <article class="feature-card reveal">
-          <div class="feature-card-content">
-            <h3 class="feature-title">Hospital Appointment Tracker</h3>
-            <p class="feature-description">
-              Organize upcoming clinic consultations, doctor notes, room numbers, and pre-visit fasting instructions.
-            </p>
-          </div>
-
-          <div class="feature-card-preview">
-            <!-- Visual preview: Appointment Card -->
-            <div class="preview-box">
-              <div class="preview-header">
-                <span class="preview-label">Upcoming Visit</span>
-                <span class="preview-chip chip-urgent">In 2 Days</span>
-              </div>
-
-              <div class="apt-highlight-card">
-                <div class="apt-meta-banner">
-                  <div class="apt-calendar-badge">
-                    <span class="badge-month">OCT</span>
-                    <span class="badge-day">28</span>
-                  </div>
-                  <div class="apt-details">
-                    <span class="doctor-title">Dr. Eleanor Vance</span>
-                    <span class="doctor-spec">Cardiology &amp; Vascular Health</span>
-                    <span class="doctor-time">Thursday • 10:30 AM (45 min)</span>
-                  </div>
-                </div>
-
-                <div class="apt-location-box">
-                  <div class="loc-pin">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052CC" stroke-width="2" aria-hidden="true">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                      <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                  </div>
-                  <div class="loc-details">
-                    <strong>St. Jude Medical Pavilion</strong>
-                    <span>Building B, Room 402</span>
-                  </div>
-                </div>
-
-                <div class="apt-prep-checklist">
-                  <span class="prep-heading">Preparation Check:</span>
-                  <div class="prep-items">
-                    <span class="prep-tag">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                      Fast 8 hrs prior
-                    </span>
-                    <span class="prep-tag">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                      Recent Lab Docs
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Feature 3: BP Monitoring -->
-        <article class="feature-card reveal">
-          <div class="feature-card-content">
-            <h3 class="feature-title">BP Monitoring</h3>
-            <p class="feature-description">
-              Blood pressure logging with simple tracking visualizers. Record systolic and diastolic metrics with ease, observe weekly trends, and view clear health indicators.
-            </p>
-          </div>
-
-          <div class="feature-card-preview">
-            <!-- Visual preview: Clean BP Visualizer -->
-            <div class="preview-box">
-              <div class="preview-header">
-                <span class="preview-label">Weekly BP Overview</span>
-                <span class="preview-chip chip-success">Normal Range</span>
-              </div>
-
-              <div class="bp-visualizer-card">
-                <div class="bp-current-stat">
-                  <div class="bp-big-number">
-                    <span class="systolic">118</span>
-                    <span class="divider">/</span>
-                    <span class="diastolic">78</span>
-                    <span class="bp-mmhg">mmHg</span>
-                  </div>
-                  <span class="bp-trend-note">↓ 3 mmHg from last week</span>
-                </div>
-
-                <!-- Minimal, clean bar visualizer -->
-                <div class="bp-chart-bars" aria-label="Blood pressure trends over seven days">
-                  <div class="chart-col">
-                    <div class="bar-fill" style="height: 64%;"></div>
-                    <span class="col-day">M</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="bar-fill" style="height: 68%;"></div>
-                    <span class="col-day">T</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="bar-fill" style="height: 62%;"></div>
-                    <span class="col-day">W</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="bar-fill" style="height: 60%;"></div>
-                    <span class="col-day">T</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="bar-fill" style="height: 65%;"></div>
-                    <span class="col-day">F</span>
-                  </div>
-                  <div class="chart-col">
-                    <div class="bar-fill" style="height: 59%;"></div>
-                    <span class="col-day">S</span>
-                  </div>
-                  <div class="chart-col active-bar">
-                    <div class="bar-fill" style="height: 58%;"></div>
-                    <span class="col-day">S</span>
-                  </div>
-                </div>
-
-                <div class="bp-legend-row">
-                  <div class="legend-item"><span class="legend-dot dot-systolic"></span> Systolic Avg: 118</div>
-                  <div class="legend-item"><span class="legend-dot dot-diastolic"></span> Diastolic Avg: 78</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Feature 4: Medical Documents Gallery -->
-        <article class="feature-card reveal">
-          <div class="feature-card-content">
-            <h3 class="feature-title">Medical Documents Gallery</h3>
-            <p class="feature-description">
-              Organizes medical records and documents neatly in custom folders. Store test results, prescriptions, and radiology reports securely and find them in seconds.
-            </p>
-          </div>
-
-          <div class="feature-card-preview">
-            <!-- Visual preview: Document Folders Grid -->
-            <div class="preview-box">
-              <div class="preview-header">
-                <span class="preview-label">My Medical Vault</span>
-                <span class="preview-chip">18 Documents</span>
-              </div>
-
-              <div class="folders-grid">
-                <div class="folder-tile">
-                  <div class="folder-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0052CC" aria-hidden="true">
-                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                  </div>
-                  <div class="folder-meta">
-                    <span class="folder-title">Lab Results</span>
-                    <span class="folder-files">8 PDFs • Yesterday</span>
-                  </div>
-                </div>
-
-                <div class="folder-tile">
-                  <div class="folder-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0052CC" aria-hidden="true">
-                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                  </div>
-                  <div class="folder-meta">
-                    <span class="folder-title">Prescriptions</span>
-                    <span class="folder-files">4 Active</span>
-                  </div>
-                </div>
-
-                <div class="folder-tile">
-                  <div class="folder-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0052CC" aria-hidden="true">
-                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                  </div>
-                  <div class="folder-meta">
-                    <span class="folder-title">Imaging &amp; Scans</span>
-                    <span class="folder-files">3 Reports</span>
-                  </div>
-                </div>
-
-                <div class="folder-tile">
-                  <div class="folder-icon-wrap">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0052CC" aria-hidden="true">
-                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                  </div>
-                  <div class="folder-meta">
-                    <span class="folder-title">Vaccine Cards</span>
-                    <span class="folder-files">3 Cards</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Mini recent file chip -->
-              <div class="recent-doc-row">
-                <span class="doc-badge">PDF</span>
-                <div class="doc-text">
-                  <span class="doc-name">Comprehensive_Metabolic_Panel.pdf</span>
-                  <span class="doc-date">Added Oct 24 • Verified by Clinic</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Pre-Footer CTA Banner -->
-  <section class="cta-banner-section">
-    <div class="container">
-      <div class="cta-banner-card reveal reveal-scale">
-        <div class="cta-banner-content">
-          <h2 class="cta-banner-title">Start your stress-free health journey</h2>
-          <p class="cta-banner-desc">
-            Download the Jenrx Android APK to start tracking your prescriptions, appointments, and vitals locally on your phone.
-          </p>
-          <div class="cta-banner-buttons">
-            <a href="https://github.com/eunwia/Jenrx-Landing-Page/releases/latest/download/app-release.apk" class="btn btn-primary btn-lg btn-apk-download">
+          <div class="hero-cta-group">
+            <a href="https://github.com/eunwia/Jenrx-Landing-Page/releases/latest/download/app-release.apk" class="btn btn-primary btn-lg btn-apk-download" id="heroCtaBtn">
               <svg class="android-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
               </svg>
               <span>Download APK</span>
             </a>
+            <span class="hero-platform-note">Android APK • Free &amp; Privacy-first</span>
+          </div>
+
+          <div class="hero-perks">
+            <div class="perk-item">
+              <span class="perk-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="perk-text">No cluttered dashboards</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="perk-text">Private on-device storage</span>
+            </div>
+            <div class="perk-item">
+              <span class="perk-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="perk-text">Daily reminders</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right: Keynote 3D Hardware Showcase -->
+        <div class="hero-mockup-wrap genie-reveal delay-150">
+          <div class="hardware-spotlight" aria-hidden="true"></div>
+          <div class="mockup-scene" id="mockupScene">
+
+            <!-- 3D Smartphone Device Mockup -->
+            <div class="phone-device" id="phoneDevice">
+              <div class="phone-outer-frame">
+                <div class="phone-speaker-notch">
+                  <span class="camera-lens"></span>
+                </div>
+                <div class="phone-screen">
+                  <img src="images/mobile_preview.png" alt="Jenrx Mobile App Preview" class="phone-screen-img">
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Companion Badges Layer -->
+            <div class="floating-badges-overlay">
+              <div class="floating-badge badge-top-left">
+                <span class="badge-dot"></span>
+                <span class="badge-label">100% Med Adherence</span>
+              </div>
+
+              <div class="floating-badge badge-top-right">
+                <div class="badge-icon-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#2997FF" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </div>
+                <div class="badge-text-group">
+                  <span class="badge-title">BP 118 / 78 mmHg</span>
+                  <span class="badge-caption">Optimal &amp; Stable</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Keynote Slide 02: About Jenrx Section -->
+    <section class="about-section keynote-slide" id="about" data-slide="02">
+      <div class="container">
+        <div class="about-header genie-reveal">
+          <span class="slide-kicker">Philosophy</span>
+          <h2 class="section-title">Health tracking built for everyday intake</h2>
+          <p class="about-lead">
+            Managing medications, blood pressure records, and clinical appointments shouldn't feel like a heavy load.
+          </p>
+        </div>
+
+        <!-- Keynote Core Pillars Bento -->
+        <div class="about-grid">
+          <div class="about-card bento-surface genie-reveal delay-100">
+            <div class="about-icon-container">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="about-card-title">Friendly &amp; Reassuring</h3>
+            <p class="about-card-text">
+              No alarming red banners or robotic medical jargon. Jenrx greets you with warmth and helps you log your day with zero friction in under 30 seconds.
+            </p>
+          </div>
+
+          <div class="about-card bento-surface genie-reveal delay-200">
+            <div class="about-icon-container">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3 class="about-card-title">All-in-One Clarity</h3>
+            <p class="about-card-text">
+              Stop searching through sticky notes, text messages, and paper folders. From daily pills to specialist consultations, every piece has its place.
+            </p>
+          </div>
+
+          <div class="about-card bento-surface genie-reveal delay-300">
+            <div class="about-icon-container">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="about-card-title">Private &amp; Local-First</h3>
+            <p class="about-card-text">
+              Your personal medical records and health readings belong strictly to you. Data is stored safely on your device with complete confidentiality.
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Keynote Slide 03: Features Bento Grid Section -->
+    <section class="features-section keynote-slide" id="features" data-slide="03">
+      <div class="container">
+        <div class="features-intro genie-reveal">
+          <span class="slide-kicker">Core Capabilities</span>
+          <h2 class="section-title">Designed with care.</h2>
+          <p class="features-lead">
+            Four essential tools tuned to making daily wellness intuitive, clear, and dependable.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <!-- Feature 1: Medicine Tracker -->
+          <article class="feature-card bento-surface genie-reveal" data-card-id="med-tracker" data-card-label="Medicine Tracker">
+            <div class="window-chrome">
+              <div class="traffic-lights">
+                <span class="tl tl-red" aria-hidden="true"></span>
+                <button type="button" class="tl tl-yellow btn-card-minimize" title="Genie Minimize to Dock" aria-label="Minimize Medicine Tracker to Dock"></button>
+                <button type="button" class="tl tl-green btn-card-replay" title="Replay Genie Effect" aria-label="Replay Genie animation"></button>
+              </div>
+              <span class="window-title">Medicine Tracker</span>
+            </div>
+
+            <div class="feature-card-body">
+              <div class="feature-card-content">
+                <h3 class="feature-title">Medicine Tracker</h3>
+                <p class="feature-description">
+                  Calendar overview for daily dosage logging. Mark daily pills with a single tap, track streaks.
+                </p>
+              </div>
+
+              <div class="feature-card-preview">
+                <!-- Interactive visual preview: Mini Calendar & Pill Log -->
+                <div class="preview-box">
+                  <div class="preview-header">
+                    <span class="preview-label">Daily Dosage Schedule</span>
+                    <span class="preview-chip">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                      </svg>
+                      <span>14-Day Streak</span>
+                    </span>
+                  </div>
+
+                  <!-- Weekday strip -->
+                  <div class="calendar-strip">
+                    <div class="day-col completed">
+                      <span class="day-name">M</span>
+                      <span class="day-num">24</span>
+                      <span class="day-check" aria-label="Completed">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="day-col completed">
+                      <span class="day-name">T</span>
+                      <span class="day-num">25</span>
+                      <span class="day-check" aria-label="Completed">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="day-col active-today">
+                      <span class="day-name">W</span>
+                      <span class="day-num">26</span>
+                      <span class="day-dot"></span>
+                    </div>
+                    <div class="day-col">
+                      <span class="day-name">T</span>
+                      <span class="day-num">27</span>
+                    </div>
+                    <div class="day-col">
+                      <span class="day-name">F</span>
+                      <span class="day-num">28</span>
+                    </div>
+                    <div class="day-col">
+                      <span class="day-name">S</span>
+                      <span class="day-num">29</span>
+                    </div>
+                    <div class="day-col">
+                      <span class="day-name">S</span>
+                      <span class="day-num">30</span>
+                    </div>
+                  </div>
+
+                  <!-- Medicine checklist items -->
+                  <div class="med-checklist">
+                    <div class="med-row taken">
+                      <div class="med-row-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+                          <path d="m8.5 8.5 7 7"/>
+                        </svg>
+                      </div>
+                      <div class="med-row-info">
+                        <span class="med-row-name">Metformin 500mg</span>
+                        <span class="med-row-sub">Morning dose • Logged 8:15 AM</span>
+                      </div>
+                      <span class="med-status-tag done">Taken</span>
+                    </div>
+
+                    <div class="med-row pending">
+                      <div class="med-row-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                      </div>
+                      <div class="med-row-info">
+                        <span class="med-row-name">Vitamin D3 Drops</span>
+                        <span class="med-row-sub">With meal • Scheduled 1:00 PM</span>
+                      </div>
+                      <button type="button" class="btn-check-action" title="Click to log dose">Log Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 2: Hospital Appointment Tracker -->
+          <article class="feature-card bento-surface genie-reveal delay-100" data-card-id="apt-tracker" data-card-label="Appointments">
+            <div class="window-chrome">
+              <div class="traffic-lights">
+                <span class="tl tl-red" aria-hidden="true"></span>
+                <button type="button" class="tl tl-yellow btn-card-minimize" title="Genie Minimize to Dock" aria-label="Minimize Hospital Appointment Tracker to Dock"></button>
+                <button type="button" class="tl tl-green btn-card-replay" title="Replay Genie Effect" aria-label="Replay Genie animation"></button>
+              </div>
+              <span class="window-title">Hospital Appointments</span>
+            </div>
+
+            <div class="feature-card-body">
+              <div class="feature-card-content">
+                <h3 class="feature-title">Hospital Appointment Tracker</h3>
+                <p class="feature-description">
+                  Organize upcoming clinic consultations, doctor notes, room numbers, and pre-visit fasting instructions.
+                </p>
+              </div>
+
+              <div class="feature-card-preview">
+                <!-- Visual preview: Appointment Card -->
+                <div class="preview-box">
+                  <div class="preview-header">
+                    <span class="preview-label">Upcoming Visit</span>
+                    <span class="preview-chip chip-urgent">In 2 Days</span>
+                  </div>
+
+                  <div class="apt-highlight-card">
+                    <div class="apt-meta-banner">
+                      <div class="apt-calendar-badge">
+                        <span class="badge-month">OCT</span>
+                        <span class="badge-day">28</span>
+                      </div>
+                      <div class="apt-details">
+                        <span class="doctor-title">Dr. Eleanor Vance</span>
+                        <span class="doctor-spec">Cardiology &amp; Vascular Health</span>
+                        <span class="doctor-time">Thursday • 10:30 AM (45 min)</span>
+                      </div>
+                    </div>
+
+                    <div class="apt-location-box">
+                      <div class="loc-pin">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                          <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                      </div>
+                      <div class="loc-details">
+                        <strong>St. Jude Medical Pavilion</strong>
+                        <span>Building B, Room 402</span>
+                      </div>
+                    </div>
+
+                    <div class="apt-prep-checklist">
+                      <span class="prep-heading">Preparation Check:</span>
+                      <div class="prep-items">
+                        <span class="prep-tag">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                          Fast 8 hrs prior
+                        </span>
+                        <span class="prep-tag">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                          Recent Lab Docs
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 3: BP Monitoring -->
+          <article class="feature-card bento-surface genie-reveal delay-150" data-card-id="bp-monitor" data-card-label="BP Monitor">
+            <div class="window-chrome">
+              <div class="traffic-lights">
+                <span class="tl tl-red" aria-hidden="true"></span>
+                <button type="button" class="tl tl-yellow btn-card-minimize" title="Genie Minimize to Dock" aria-label="Minimize BP Monitoring to Dock"></button>
+                <button type="button" class="tl tl-green btn-card-replay" title="Replay Genie Effect" aria-label="Replay Genie animation"></button>
+              </div>
+              <span class="window-title">BP Monitoring</span>
+            </div>
+
+            <div class="feature-card-body">
+              <div class="feature-card-content">
+                <h3 class="feature-title">BP Monitoring</h3>
+                <p class="feature-description">
+                  Blood pressure logging with simple tracking visualizers. Record systolic and diastolic metrics with ease, observe weekly trends, and view clear health indicators.
+                </p>
+              </div>
+
+              <div class="feature-card-preview">
+                <!-- Visual preview: Clean BP Visualizer -->
+                <div class="preview-box">
+                  <div class="preview-header">
+                    <span class="preview-label">Weekly BP Overview</span>
+                    <span class="preview-chip chip-success">Normal Range</span>
+                  </div>
+
+                  <div class="bp-visualizer-card">
+                    <div class="bp-current-stat">
+                      <div class="bp-big-number">
+                        <span class="systolic">118</span>
+                        <span class="divider">/</span>
+                        <span class="diastolic">78</span>
+                        <span class="bp-mmhg">mmHg</span>
+                      </div>
+                      <span class="bp-trend-note">↓ 3 mmHg from last week</span>
+                    </div>
+
+                    <!-- Minimal, clean bar visualizer -->
+                    <div class="bp-chart-bars" aria-label="Blood pressure trends over seven days">
+                      <div class="chart-col">
+                        <div class="bar-fill" style="height: 64%;"></div>
+                        <span class="col-day">M</span>
+                      </div>
+                      <div class="chart-col">
+                        <div class="bar-fill" style="height: 68%;"></div>
+                        <span class="col-day">T</span>
+                      </div>
+                      <div class="chart-col">
+                        <div class="bar-fill" style="height: 62%;"></div>
+                        <span class="col-day">W</span>
+                      </div>
+                      <div class="chart-col">
+                        <div class="bar-fill" style="height: 60%;"></div>
+                        <span class="col-day">T</span>
+                      </div>
+                      <div class="chart-col">
+                        <div class="bar-fill" style="height: 65%;"></div>
+                        <span class="col-day">F</span>
+                      </div>
+                      <div class="chart-col">
+                        <div class="bar-fill" style="height: 59%;"></div>
+                        <span class="col-day">S</span>
+                      </div>
+                      <div class="chart-col active-bar">
+                        <div class="bar-fill" style="height: 58%;"></div>
+                        <span class="col-day">S</span>
+                      </div>
+                    </div>
+
+                    <div class="bp-legend-row">
+                      <div class="legend-item"><span class="legend-dot dot-systolic"></span> Systolic Avg: 118</div>
+                      <div class="legend-item"><span class="legend-dot dot-diastolic"></span> Diastolic Avg: 78</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature 4: Medical Documents Gallery -->
+          <article class="feature-card bento-surface genie-reveal delay-200" data-card-id="med-docs" data-card-label="Medical Vault">
+            <div class="window-chrome">
+              <div class="traffic-lights">
+                <span class="tl tl-red" aria-hidden="true"></span>
+                <button type="button" class="tl tl-yellow btn-card-minimize" title="Genie Minimize to Dock" aria-label="Minimize Medical Documents Gallery to Dock"></button>
+                <button type="button" class="tl tl-green btn-card-replay" title="Replay Genie Effect" aria-label="Replay Genie animation"></button>
+              </div>
+              <span class="window-title">Medical Vault</span>
+            </div>
+
+            <div class="feature-card-body">
+              <div class="feature-card-content">
+                <h3 class="feature-title">Medical Documents Gallery</h3>
+                <p class="feature-description">
+                  Organizes medical records and documents neatly in custom folders. Store test results, prescriptions, and radiology reports securely and find them in seconds.
+                </p>
+              </div>
+
+              <div class="feature-card-preview">
+                <!-- Visual preview: Document Folders Grid -->
+                <div class="preview-box">
+                  <div class="preview-header">
+                    <span class="preview-label">My Medical Vault</span>
+                    <span class="preview-chip">18 Documents</span>
+                  </div>
+
+                  <div class="folders-grid">
+                    <div class="folder-tile">
+                      <div class="folder-icon-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                      </div>
+                      <div class="folder-meta">
+                        <span class="folder-title">Lab Results</span>
+                        <span class="folder-files">8 PDFs • Yesterday</span>
+                      </div>
+                    </div>
+
+                    <div class="folder-tile">
+                      <div class="folder-icon-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                      </div>
+                      <div class="folder-meta">
+                        <span class="folder-title">Prescriptions</span>
+                        <span class="folder-files">4 Active</span>
+                      </div>
+                    </div>
+
+                    <div class="folder-tile">
+                      <div class="folder-icon-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                      </div>
+                      <div class="folder-meta">
+                        <span class="folder-title">Imaging &amp; Scans</span>
+                        <span class="folder-files">3 Reports</span>
+                      </div>
+                    </div>
+
+                    <div class="folder-tile">
+                      <div class="folder-icon-wrap">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                      </div>
+                      <div class="folder-meta">
+                        <span class="folder-title">Vaccine Cards</span>
+                        <span class="folder-files">3 Cards</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mini recent file chip -->
+                  <div class="recent-doc-row">
+                    <span class="doc-badge">PDF</span>
+                    <div class="doc-text">
+                      <span class="doc-name">Comprehensive_Metabolic_Panel.pdf</span>
+                      <span class="doc-date">Added Oct 24 • Verified by Clinic</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Keynote Slide 04: Pre-Footer CTA Banner -->
+    <section class="cta-banner-section keynote-slide" data-slide="04">
+      <div class="container">
+        <div class="cta-banner-card bento-surface genie-reveal">
+          <div class="cta-spotlight" aria-hidden="true"></div>
+          <div class="cta-banner-content">
+            <span class="slide-kicker">One More Thing</span>
+            <h2 class="cta-banner-title">Start your stress-free health journey</h2>
+            <p class="cta-banner-desc">
+              Download the Jenrx Android APK to start tracking your prescriptions, appointments, and vitals locally on your phone.
+            </p>
+            <div class="cta-banner-buttons">
+              <a href="https://github.com/eunwia/Jenrx-Landing-Page/releases/latest/download/app-release.apk" class="btn btn-primary btn-lg btn-apk-download">
+                <svg class="android-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
+                </svg>
+                <span>Download APK</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-container reveal">
+    <div class="container footer-container genie-reveal">
       <div class="footer-brand-side">
         <a href="#home" class="footer-logo-link">
           <img src="images/logo_text.png" alt="Jenrx Logo" class="footer-logo">
@@ -613,167 +671,246 @@
     </div>
   </footer>
 
-  <!-- Coming Soon Modal for "Download APK" -->
-  <div class="modal-backdrop" id="apkModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close dialog">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+  <!-- macOS Keynote Floating Dock (Genie Origin & Navigation) -->
+  <nav class="macos-dock-wrapper" aria-label="Keynote Dock">
+    <div class="macos-dock" id="macosDock">
+      <a href="#home" class="dock-item active" data-dock-section="home" data-tooltip="Home" aria-label="Home">
+        <span class="dock-icon dock-icon-home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </span>
+        <span class="dock-dot"></span>
+      </a>
 
-      <div class="modal-nurse-icon">
-        <img src="images/logo.png" alt="Jenrx Nurse Mascot" class="modal-nurse-img">
-      </div>
+      <a href="#about" class="dock-item" data-dock-section="about" data-tooltip="About Jenrx" aria-label="About Jenrx">
+        <span class="dock-icon dock-icon-about">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+        </span>
+        <span class="dock-dot"></span>
+      </a>
 
-      <h3 class="modal-title" id="modalTitle">Jenrx Android APK</h3>
+      <a href="#features" class="dock-item" data-dock-section="features" data-tooltip="Features" aria-label="Features">
+        <span class="dock-icon dock-icon-features">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="dock-dot"></span>
+      </a>
 
-      <div class="modal-platform-badge">
-        <svg class="android-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
-        </svg>
-        <span>Android Release Available</span>
-      </div>
-      
-      <p class="modal-description">
-        Install the Jenrx Android APK to keep your dosage logs, clinic appointments, and vitals organized privately and locally on your phone.
-      </p>
+      <span class="dock-separator" aria-hidden="true"></span>
 
-      <div style="margin-bottom: 1.5rem;">
-        <a href="https://github.com/eunwia/Jenrx-Landing-Page/releases/latest/download/app-release.apk" class="btn btn-primary btn-full btn-apk-download">
-          <svg class="android-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <button type="button" class="dock-item btn-apk-trigger" id="dockApkBtn" data-tooltip="Android APK" aria-label="Open Android APK Info">
+        <span class="dock-icon dock-icon-apk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
           </svg>
-          <span>Download APK (app-release.apk)</span>
-        </a>
+        </span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <button type="button" class="dock-item btn-privacy-trigger" id="dockPrivacyBtn" data-target-tab="privacy" data-tooltip="Privacy &amp; Terms" aria-label="Open Privacy and Terms">
+        <span class="dock-icon dock-icon-privacy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span class="dock-dot"></span>
+      </button>
+
+      <!-- Dynamic container for Genie-minimized Feature Cards -->
+      <div class="dock-minimized-tray" id="dockMinimizedTray"></div>
+
+      <span class="dock-separator" aria-hidden="true"></span>
+
+      <button type="button" class="dock-item" id="backToTopBtn" data-tooltip="Back to Top" aria-label="Scroll back to top">
+        <span class="dock-icon dock-icon-top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- macOS Genie Window Modal: "Download APK" -->
+  <div class="modal-backdrop" id="apkModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-box genie-window">
+      <div class="window-chrome modal-chrome">
+        <div class="traffic-lights">
+          <button type="button" class="tl tl-red" id="modalCloseBtn" aria-label="Close dialog" title="Close"></button>
+          <button type="button" class="tl tl-yellow" id="modalMinimizeBtn" aria-label="Minimize to Dock" title="Genie Minimize"></button>
+          <span class="tl tl-green" aria-hidden="true"></span>
+        </div>
+        <span class="window-title">Jenrx Android Release</span>
       </div>
 
-      <div class="modal-spec-row">
-        <span class="spec-chip">Android 9.0+</span>
-        <span class="spec-chip">100% Offline Capable</span>
-        <span class="spec-chip">Zero Ads</span>
+      <div class="modal-content-pad">
+        <div class="modal-nurse-icon">
+          <img src="images/logo.png" alt="Jenrx Nurse Mascot" class="modal-nurse-img">
+        </div>
+
+        <h3 class="modal-title" id="modalTitle">Jenrx Android APK</h3>
+
+        <div class="modal-platform-badge">
+          <svg class="android-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
+          </svg>
+          <span>Android Release Available</span>
+        </div>
+
+        <p class="modal-description">
+          Install the Jenrx Android APK to keep your dosage logs, clinic appointments, and vitals organized privately and locally on your phone.
+        </p>
+
+        <div class="modal-download-wrap">
+          <a href="https://github.com/eunwia/Jenrx-Landing-Page/releases/latest/download/app-release.apk" class="btn btn-primary btn-full btn-apk-download">
+            <svg class="android-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.523 15.34c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m-11.046 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.568.416.416 0 0 0-.568.152l-2.022 3.503C15.59 8.412 13.853 8.125 12 8.125s-3.59.287-5.137.83L4.841 5.452a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.568l1.997 3.459C2.689 11.187.343 14.659 0 18.761h24c-.343-4.102-2.689-7.574-6.119-9.44"/>
+            </svg>
+            <span>Download APK (app-release.apk)</span>
+          </a>
+        </div>
+
+        <div class="modal-spec-row">
+          <span class="spec-chip">Android 9.0+</span>
+          <span class="spec-chip">100% Offline Capable</span>
+          <span class="spec-chip">Zero Ads</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Terms & Privacy Policy Popup Dialog -->
+  <!-- macOS Genie Window Modal: Terms & Privacy Policy -->
   <div class="modal-backdrop" id="termsModal" aria-hidden="true" role="dialog" aria-labelledby="termsModalTitle">
-    <div class="modal-box modal-box-lg">
-      <button type="button" class="modal-close-btn" id="termsCloseBtn" aria-label="Close dialog">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-
-      <div class="terms-modal-header">
-        <div class="terms-icon-wrap">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0052CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
+    <div class="modal-box modal-box-lg genie-window">
+      <div class="window-chrome modal-chrome">
+        <div class="traffic-lights">
+          <button type="button" class="tl tl-red" id="termsCloseBtn" aria-label="Close dialog" title="Close"></button>
+          <button type="button" class="tl tl-yellow" id="termsMinimizeBtn" aria-label="Minimize to Dock" title="Genie Minimize"></button>
+          <span class="tl tl-green" aria-hidden="true"></span>
         </div>
-        <div class="terms-header-text">
-          <h3 class="modal-title" id="termsModalTitle">Terms of Service &amp; Privacy</h3>
-          <span class="terms-update-tag">Effective Date: October 2026 • Local-First Architecture</span>
-        </div>
+        <span class="window-title">Terms &amp; Privacy Policy</span>
       </div>
 
-      <!-- Policy Tabs Switcher -->
-      <div class="terms-tabs" role="tablist">
-        <button type="button" class="terms-tab-btn active" id="tabBtnPrivacy" role="tab" aria-selected="true" aria-controls="panelPrivacy">
-          Privacy Policy
-        </button>
-        <button type="button" class="terms-tab-btn" id="tabBtnTerms" role="tab" aria-selected="false" aria-controls="panelTerms">
-          Terms of Service
-        </button>
-      </div>
-
-      <!-- Scrollable Policy Content Body -->
-      <div class="terms-scroll-body">
-        
-        <!-- Tab Panel: Privacy Policy -->
-        <div class="terms-panel active" id="panelPrivacy" role="tabpanel" aria-labelledby="tabBtnPrivacy">
-          <div class="policy-section" id="policy-local-first">
-            <h4 class="policy-heading">1. Local-First Storage &amp; Data Ownership</h4>
-            <p>
-              Your health information is deeply personal. Jenrx is engineered with a strict <strong>local-first architecture</strong>. Every medication log, blood pressure reading, clinic appointment, and medical document PDF you store remains exclusively on your Android device's local storage.
-            </p>
-            <p>
-              We do not transmit, upload, or synchronize your personal health records to centralized cloud databases or third-party servers. If you delete the app or clear its storage, your records are permanently erased from the device.
-            </p>
+      <div class="modal-content-pad modal-content-pad-lg">
+        <div class="terms-modal-header">
+          <div class="terms-icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
           </div>
-
-          <div class="policy-section" id="policy-no-selling">
-            <h4 class="policy-heading">2. Zero Data Selling &amp; No Advertising SDKs</h4>
-            <p>
-              We believe health tracking should never be monetized through surveillance. Jenrx operates under a clear, uncompromising commitment:
-            </p>
-            <ul class="policy-list">
-              <li><strong>No Data Brokering:</strong> We never sell, lease, trade, or share your identity or medical data with insurers, pharmaceutical companies, or data brokers.</li>
-              <li><strong>No Third-Party Ad Trackers:</strong> The Android application contains zero third-party advertising SDKs, analytics pixels, or behavioral tracking libraries.</li>
-              <li><strong>No User Profiling:</strong> We do not construct behavioral profiles or target you with sponsored medical products.</li>
-            </ul>
-          </div>
-
-          <div class="policy-section">
-            <h4 class="policy-heading">3. Device Permissions &amp; How They Are Used</h4>
-            <p>Jenrx requests only the minimal Android permissions necessary to provide essential tracking functions:</p>
-            <ul class="policy-list">
-              <li><strong>Storage / Media Access:</strong> Strictly used to allow you to select, preview, and organize your medical test results and prescription documents inside your custom folders.</li>
-              <li><strong>Notifications &amp; Alarms:</strong> Used exclusively to deliver your scheduled daily dosage prompts and appointment reminders locally on your device.</li>
-            </ul>
-          </div>
-
-          <div class="policy-section">
-            <h4 class="policy-heading">4. Data Export &amp; Control</h4>
-            <p>
-              You maintain 100% ownership of your data at all times. You can export your health logs into standard readable formats or wipe all stored records instantly through the in-app settings.
-            </p>
+          <div class="terms-header-text">
+            <h3 class="modal-title" id="termsModalTitle">Terms of Service &amp; Privacy</h3>
+            <span class="terms-update-tag">Effective Date: October 2026 • Local-First Architecture</span>
           </div>
         </div>
 
-        <!-- Tab Panel: Terms of Service -->
-        <div class="terms-panel" id="panelTerms" role="tabpanel" aria-labelledby="tabBtnTerms">
-          <div class="policy-section">
-            <h4 class="policy-heading">1. Personal Wellness Companion Disclaimer</h4>
-            <p>
-              Jenrx is provided strictly as an informational and personal wellness organization aid. It is designed to assist you in keeping track of your daily prescription schedules, blood pressure logs, and clinical appointment dates.
-            </p>
-            <div class="policy-alert-box">
-              <strong>Important Medical Disclaimer:</strong> Jenrx is NOT a medical device, licensed medical practitioner, clinical diagnostic tool, or emergency health service. It cannot diagnose, treat, cure, or prevent any disease or medical condition.
+        <!-- Policy Tabs Switcher -->
+        <div class="terms-tabs" role="tablist">
+          <button type="button" class="terms-tab-btn active" id="tabBtnPrivacy" role="tab" aria-selected="true" aria-controls="panelPrivacy">
+            Privacy Policy
+          </button>
+          <button type="button" class="terms-tab-btn" id="tabBtnTerms" role="tab" aria-selected="false" aria-controls="panelTerms">
+            Terms of Service
+          </button>
+        </div>
+
+        <!-- Scrollable Policy Content Body -->
+        <div class="terms-scroll-body">
+
+          <!-- Tab Panel: Privacy Policy -->
+          <div class="terms-panel active" id="panelPrivacy" role="tabpanel" aria-labelledby="tabBtnPrivacy">
+            <div class="policy-section" id="policy-local-first">
+              <h4 class="policy-heading">1. Local-First Storage &amp; Data Ownership</h4>
+              <p>
+                Your health information is deeply personal. Jenrx is engineered with a strict <strong>local-first architecture</strong>. Every medication log, blood pressure reading, clinic appointment, and medical document PDF you store remains exclusively on your Android device's local storage.
+              </p>
+              <p>
+                We do not transmit, upload, or synchronize your personal health records to centralized cloud databases or third-party servers. If you delete the app or clear its storage, your records are permanently erased from the device.
+              </p>
             </div>
-            <p>
-              Always consult a qualified physician or healthcare provider regarding any questions you have about a medical condition, prescription dosage, or health symptoms. Never disregard or delay seeking professional medical advice because of information tracked within Jenrx.
-            </p>
+
+            <div class="policy-section" id="policy-no-selling">
+              <h4 class="policy-heading">2. Zero Data Selling &amp; No Advertising SDKs</h4>
+              <p>
+                We believe health tracking should never be monetized through surveillance. Jenrx operates under a clear, uncompromising commitment:
+              </p>
+              <ul class="policy-list">
+                <li><strong>No Data Brokering:</strong> We never sell, lease, trade, or share your identity or medical data with insurers, pharmaceutical companies, or data brokers.</li>
+                <li><strong>No Third-Party Ad Trackers:</strong> The Android application contains zero third-party advertising SDKs, analytics pixels, or behavioral tracking libraries.</li>
+                <li><strong>No User Profiling:</strong> We do not construct behavioral profiles or target you with sponsored medical products.</li>
+              </ul>
+            </div>
+
+            <div class="policy-section">
+              <h4 class="policy-heading">3. Device Permissions &amp; How They Are Used</h4>
+              <p>Jenrx requests only the minimal Android permissions necessary to provide essential tracking functions:</p>
+              <ul class="policy-list">
+                <li><strong>Storage / Media Access:</strong> Strictly used to allow you to select, preview, and organize your medical test results and prescription documents inside your custom folders.</li>
+                <li><strong>Notifications &amp; Alarms:</strong> Used exclusively to deliver your scheduled daily dosage prompts and appointment reminders locally on your device.</li>
+              </ul>
+            </div>
+
+            <div class="policy-section">
+              <h4 class="policy-heading">4. Data Export &amp; Control</h4>
+              <p>
+                You maintain 100% ownership of your data at all times. You can export your health logs into standard readable formats or wipe all stored records instantly through the in-app settings.
+              </p>
+            </div>
           </div>
 
-          <div class="policy-section">
-            <h4 class="policy-heading">2. User Responsibility for Dosage Accuracy</h4>
-            <p>
-              While Jenrx provides tools to log and schedule medications, you are solely responsible for ensuring the accuracy of the medicine names, dosages, intervals, and doctor consultation times that you enter into the application.
-            </p>
+          <!-- Tab Panel: Terms of Service -->
+          <div class="terms-panel" id="panelTerms" role="tabpanel" aria-labelledby="tabBtnTerms">
+            <div class="policy-section">
+              <h4 class="policy-heading">1. Personal Wellness Companion Disclaimer</h4>
+              <p>
+                Jenrx is provided strictly as an informational and personal wellness organization aid. It is designed to assist you in keeping track of your daily prescription schedules, blood pressure logs, and clinical appointment dates.
+              </p>
+              <div class="policy-alert-box">
+                <strong>Important Medical Disclaimer:</strong> Jenrx is NOT a medical device, licensed medical practitioner, clinical diagnostic tool, or emergency health service. It cannot diagnose, treat, cure, or prevent any disease or medical condition.
+              </div>
+              <p>
+                Always consult a qualified physician or healthcare provider regarding any questions you have about a medical condition, prescription dosage, or health symptoms. Never disregard or delay seeking professional medical advice because of information tracked within Jenrx.
+              </p>
+            </div>
+
+            <div class="policy-section">
+              <h4 class="policy-heading">2. User Responsibility for Dosage Accuracy</h4>
+              <p>
+                While Jenrx provides tools to log and schedule medications, you are solely responsible for ensuring the accuracy of the medicine names, dosages, intervals, and doctor consultation times that you enter into the application.
+              </p>
+            </div>
+
+            <div class="policy-section">
+              <h4 class="policy-heading">3. Software License &amp; Availability</h4>
+              <p>
+                Jenrx is licensed for personal, non-commercial use. The Android APK is made available "as is" and "as available". We continuously test and optimize the application to ensure stability, reliability, and privacy across supported Android operating system versions.
+              </p>
+            </div>
+
+            <div class="policy-section">
+              <h4 class="policy-heading">4. Updates &amp; Contact</h4>
+              <p>
+                We may update these terms as new features are introduced. Continued use of Jenrx constitutes acceptance of the latest terms. For inquiries regarding privacy or software feedback, reach out to our team at <strong>support@jenrx.app</strong>.
+              </p>
+            </div>
           </div>
 
-          <div class="policy-section">
-            <h4 class="policy-heading">3. Software License &amp; Availability</h4>
-            <p>
-              Jenrx is licensed for personal, non-commercial use. The Android APK is made available "as is" and "as available". We continuously test and optimize the application to ensure stability, reliability, and privacy across supported Android operating system versions.
-            </p>
-          </div>
-
-          <div class="policy-section">
-            <h4 class="policy-heading">4. Updates &amp; Contact</h4>
-            <p>
-              We may update these terms as new features are introduced. Continued use of Jenrx constitutes acceptance of the latest terms. For inquiries regarding privacy or software feedback, reach out to our team at <strong>support@jenrx.app</strong>.
-            </p>
-          </div>
         </div>
 
-      </div>
-
-      <div class="terms-modal-footer">
-        <button type="button" class="btn btn-primary btn-sm" id="termsDoneBtn">Understood &amp; Close</button>
+        <div class="terms-modal-footer">
+          <button type="button" class="btn btn-primary btn-sm" id="termsDoneBtn">Understood &amp; Close</button>
+        </div>
       </div>
     </div>
   </div>
@@ -787,13 +924,6 @@
     </span>
     <span class="toast-message" id="toastMessage">Logged! Keep up the great routine.</span>
   </div>
-
-  <!-- Floating Back-to-Top Button -->
-  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Scroll back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
 
   <script src="script.js"></script>
 </body>
