@@ -239,10 +239,11 @@ footer {
 
 .scroll-progress-bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--blue-primary), var(--cyan-accent));
-  box-shadow: 0 0 12px var(--blue-bright);
-  transition: width 0.08s linear;
+  will-change: transform;
 }
 
 /* ==========================================================================
@@ -351,14 +352,14 @@ html[data-theme="dark"] .icon-sun {
   padding: 0 1rem 0 1.35rem;
   border-radius: var(--radius-pill);
   background: var(--bg-nav);
-  backdrop-filter: saturate(180%) blur(22px);
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
   border: 1px solid var(--border-light);
   box-shadow: var(--shadow-nav);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .navbar.scrolled {
@@ -664,11 +665,10 @@ button.tl:hover {
 
 .hardware-spotlight {
   position: absolute;
-  width: 390px;
-  height: 390px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--blue-glow) 0%, rgba(50, 173, 230, 0.08) 45%, transparent 72%);
-  filter: blur(28px);
+  background: radial-gradient(circle, var(--blue-glow) 0%, rgba(50, 173, 230, 0.06) 42%, transparent 70%);
   pointer-events: none;
 }
 
@@ -757,12 +757,13 @@ html[data-theme="dark"] .phone-outer-frame {
   padding: 0.65rem 1rem;
   border-radius: var(--radius-md);
   background: var(--bg-badge-glass);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-md);
   color: var(--text-main);
   animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .badge-top-left {
@@ -817,8 +818,8 @@ html[data-theme="dark"] .phone-outer-frame {
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
 }
 
 /* ==========================================================================
@@ -1596,11 +1597,11 @@ html[data-theme="dark"] .phone-outer-frame {
   padding: 10px 14px 14px;
   border-radius: 22px;
   background: var(--bg-dock);
-  backdrop-filter: saturate(200%) blur(26px);
-  -webkit-backdrop-filter: saturate(200%) blur(26px);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-dock);
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .dock-item {
@@ -1740,165 +1741,99 @@ html[data-theme="dark"] .dock-icon-theme {
 }
 
 /* ==========================================================================
-   TRUE macOS GENIE EFFECT KEYFRAMES
-   10-point curved funnel polygon + 3D perspective + Dock-targeted translation
+   GPU-COMPOSITED macOS GENIE EFFECT KEYFRAMES (60–120fps, Zero Repaint)
+   Uses pure transform (perspective + non-uniform scale3d + rotateX) & opacity
    ========================================================================== */
 
 @keyframes genieIn {
   0% {
     opacity: 0;
-    clip-path: polygon(
-      45% 0%, 55% 0%,
-      54% 25%, 53% 50%, 52% 75%, 51% 100%,
-      49% 100%, 48% 75%, 47% 50%, 46% 25%
-    );
-    transform: perspective(1200px)
-      translate3d(var(--genie-tx, 0px), var(--genie-ty, 240px), 0)
-      scaleX(0.08) scaleY(0.14) rotateX(28deg);
+    transform: perspective(1100px)
+      translate3d(var(--genie-tx, 0px), var(--genie-ty, 220px), 0)
+      scale3d(0.08, 0.14, 1) rotateX(26deg);
   }
-  28% {
+  35% {
     opacity: 0.92;
-    clip-path: polygon(
-      14% 0%, 86% 0%,
-      78% 25%, 66% 50%, 57% 75%, 52% 100%,
-      48% 100%, 43% 75%, 34% 50%, 22% 25%
-    );
-    transform: perspective(1200px)
-      translate3d(calc(var(--genie-tx, 0px) * 0.55), calc(var(--genie-ty, 240px) * 0.58), 0)
-      scaleX(0.46) scaleY(0.76) rotateX(16deg);
+    transform: perspective(1100px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.38), calc(var(--genie-ty, 220px) * 0.42), 0)
+      scale3d(0.46, 0.88, 1) rotateX(14deg);
   }
-  62% {
+  70% {
     opacity: 1;
-    clip-path: polygon(
-      0% 0%, 100% 0%,
-      95% 25%, 84% 50%, 68% 75%, 58% 100%,
-      42% 100%, 32% 75%, 16% 50%, 5% 25%
-    );
-    transform: perspective(1200px)
-      translate3d(calc(var(--genie-tx, 0px) * 0.14), calc(var(--genie-ty, 240px) * 0.12), 0)
-      scaleX(0.92) scaleY(1.04) rotateX(5deg);
+    transform: perspective(1100px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.06), calc(var(--genie-ty, 220px) * 0.05), 0)
+      scale3d(0.95, 1.03, 1) rotateX(3deg);
   }
   100% {
     opacity: 1;
-    clip-path: polygon(
-      0% 0%, 100% 0%,
-      100% 25%, 100% 50%, 100% 75%, 100% 100%,
-      0% 100%, 0% 75%, 0% 50%, 0% 25%
-    );
-    transform: perspective(1200px) translate3d(0, 0, 0) scaleX(1) scaleY(1) rotateX(0deg);
+    transform: perspective(1100px) translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0deg);
   }
 }
 
 @keyframes genieOut {
   0% {
     opacity: 1;
-    clip-path: polygon(
-      0% 0%, 100% 0%,
-      100% 25%, 100% 50%, 100% 75%, 100% 100%,
-      0% 100%, 0% 75%, 0% 50%, 0% 25%
-    );
-    transform: perspective(1200px) translate3d(0, 0, 0) scaleX(1) scaleY(1) rotateX(0deg);
+    transform: perspective(1100px) translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0deg);
   }
-  38% {
+  35% {
     opacity: 1;
-    clip-path: polygon(
-      0% 0%, 100% 0%,
-      94% 25%, 80% 50%, 64% 75%, 56% 100%,
-      44% 100%, 36% 75%, 20% 50%, 6% 25%
-    );
-    transform: perspective(1200px)
-      translate3d(calc(var(--genie-tx, 0px) * 0.22), calc(var(--genie-ty, 240px) * 0.18), 0)
-      scaleX(0.84) scaleY(1.05) rotateX(8deg);
+    transform: perspective(1100px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.18), calc(var(--genie-ty, 220px) * 0.15), 0)
+      scale3d(0.68, 1.06, 1) rotateX(10deg);
   }
-  74% {
-    opacity: 0.85;
-    clip-path: polygon(
-      18% 0%, 82% 0%,
-      74% 25%, 63% 50%, 55% 75%, 52% 100%,
-      48% 100%, 45% 75%, 37% 50%, 26% 25%
-    );
-    transform: perspective(1200px)
-      translate3d(calc(var(--genie-tx, 0px) * 0.72), calc(var(--genie-ty, 240px) * 0.72), 0)
-      scaleX(0.34) scaleY(0.62) rotateX(19deg);
+  72% {
+    opacity: 0.82;
+    transform: perspective(1100px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.72), calc(var(--genie-ty, 220px) * 0.72), 0)
+      scale3d(0.28, 0.62, 1) rotateX(20deg);
   }
   100% {
     opacity: 0;
-    clip-path: polygon(
-      45% 0%, 55% 0%,
-      54% 25%, 53% 50%, 52% 75%, 51% 100%,
-      49% 100%, 48% 75%, 47% 50%, 46% 25%
-    );
-    transform: perspective(1200px)
-      translate3d(var(--genie-tx, 0px), var(--genie-ty, 240px), 0)
-      scaleX(0.08) scaleY(0.12) rotateX(28deg);
+    transform: perspective(1100px)
+      translate3d(var(--genie-tx, 0px), var(--genie-ty, 220px), 0)
+      scale3d(0.08, 0.12, 1) rotateX(26deg);
   }
 }
 
 @keyframes genieSlideReveal {
   0% {
     opacity: 0;
-    clip-path: polygon(
-      22% 0%, 78% 0%,
-      74% 25%, 66% 50%, 58% 75%, 54% 100%,
-      46% 100%, 42% 75%, 34% 50%, 26% 25%
-    );
-    transform: perspective(1200px) translate3d(0, 72px, 0) scaleX(0.72) scaleY(0.82) rotateX(12deg);
+    transform: perspective(1100px) translate3d(0, 44px, 0) scale3d(0.86, 0.92, 1) rotateX(10deg);
   }
-  55% {
+  65% {
     opacity: 1;
-    clip-path: polygon(
-      0% 0%, 100% 0%,
-      97% 25%, 90% 50%, 78% 75%, 64% 100%,
-      36% 100%, 22% 75%, 10% 50%, 3% 25%
-    );
-    transform: perspective(1200px) translate3d(0, 8px, 0) scaleX(0.97) scaleY(1.02) rotateX(3deg);
+    transform: perspective(1100px) translate3d(0, -3px, 0) scale3d(1.01, 1.01, 1) rotateX(1deg);
   }
   100% {
     opacity: 1;
-    clip-path: polygon(
-      0% 0%, 100% 0%,
-      100% 25%, 100% 50%, 100% 75%, 100% 100%,
-      0% 100%, 0% 75%, 0% 50%, 0% 25%
-    );
-    transform: perspective(1200px) translate3d(0, 0, 0) scaleX(1) scaleY(1) rotateX(0deg);
-  }
-}
-
-@keyframes genieInDropdown {
-  0% {
-    opacity: 0;
-    clip-path: polygon(35% 0%, 65% 0%, 78% 50%, 92% 100%, 8% 100%, 22% 50%);
-    transform: translateY(-16px) scaleY(0.5);
-  }
-  100% {
-    opacity: 1;
-    clip-path: polygon(0% 0%, 100% 0%, 100% 50%, 100% 100%, 0% 100%, 0% 50%);
-    transform: translateY(0) scaleY(1);
+    transform: perspective(1100px) translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0deg);
   }
 }
 
 body.js-scroll-anim .genie-reveal {
   opacity: 0;
-  will-change: transform, clip-path, opacity;
+  transform-origin: bottom center;
 }
 
 body.js-scroll-anim .genie-reveal.revealed {
-  animation: genieSlideReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: genieSlideReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-body.js-scroll-anim .genie-reveal.delay-100.revealed { animation-delay: 0.1s; }
-body.js-scroll-anim .genie-reveal.delay-150.revealed { animation-delay: 0.15s; }
-body.js-scroll-anim .genie-reveal.delay-200.revealed { animation-delay: 0.2s; }
-body.js-scroll-anim .genie-reveal.delay-300.revealed { animation-delay: 0.3s; }
+body.js-scroll-anim .genie-reveal.delay-100.revealed { animation-delay: 0.06s; }
+body.js-scroll-anim .genie-reveal.delay-150.revealed { animation-delay: 0.1s; }
+body.js-scroll-anim .genie-reveal.delay-200.revealed { animation-delay: 0.12s; }
+body.js-scroll-anim .genie-reveal.delay-300.revealed { animation-delay: 0.18s; }
 
 .genie-anim-in {
-  animation: genieIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-  will-change: transform, clip-path, opacity;
+  transform-origin: bottom center;
+  animation: genieIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  will-change: transform, opacity;
 }
 
 .genie-anim-out {
-  animation: genieOut 0.52s cubic-bezier(0.55, 0.05, 0.67, 0.19) forwards !important;
-  will-change: transform, clip-path, opacity;
+  transform-origin: bottom center;
+  animation: genieOut 0.42s cubic-bezier(0.55, 0.05, 0.67, 0.19) forwards !important;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
@@ -1910,8 +1845,8 @@ body.js-scroll-anim .genie-reveal.delay-300.revealed { animation-delay: 0.3s; }
   position: fixed;
   inset: 0;
   background: var(--bg-modal-backdrop);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1920,7 +1855,7 @@ body.js-scroll-anim .genie-reveal.delay-300.revealed { animation-delay: 0.3s; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.28s ease, visibility 0.28s ease;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
 .modal-backdrop.active {
@@ -1934,8 +1869,6 @@ body.js-scroll-anim .genie-reveal.delay-300.revealed { animation-delay: 0.3s; }
   max-width: 460px;
   border-radius: 26px;
   background: var(--bg-modal);
-  backdrop-filter: saturate(180%) blur(28px);
-  -webkit-backdrop-filter: saturate(180%) blur(28px);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-lg);
   overflow: hidden;

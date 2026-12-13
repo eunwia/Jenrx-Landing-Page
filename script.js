@@ -130,40 +130,57 @@ document.addEventListener('DOMContentLoaded', () => {
     dockThemeBtn.addEventListener('click', () => toggleTheme(true));
   }
 
-  // --- 1. Sticky Navbar, Scroll Progress & ScrollSpy (Navbar + Dock) ---
-  const handleScroll = () => {
+  // --- 1. Sticky Navbar, GPU Scroll Progress & ScrollSpy (rAF-throttled) ---
+  const sectionIds = ['home', 'about', 'features'];
+  let sectionOffsets = [];
+  let maxScroll = 1;
+
+  const cacheLayoutMetrics = () => {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    sectionOffsets = sectionIds.map((id) => {
+      const el = document.getElementById(id);
+      return { id, top: el ? el.offsetTop : 0 };
+    });
+  };
+
+  let scrollTicking = false;
+  const updateOnScroll = () => {
+    scrollTicking = false;
+    const y = window.scrollY;
+
     if (navbar) {
-      navbar.classList.toggle('scrolled', window.scrollY > 20);
+      navbar.classList.toggle('scrolled', y > 20);
     }
 
     if (scrollProgressBar) {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
-      scrollProgressBar.style.width = `${progress}%`;
+      const ratio = Math.min(1, Math.max(0, y / maxScroll));
+      scrollProgressBar.style.transform = `scaleX(${ratio})`;
     }
 
-    const sections = ['home', 'about', 'features'];
     let current = 'home';
-    const scrollPos = window.scrollY + 240;
-
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el && scrollPos >= el.offsetTop) {
-        current = id;
+    const scrollPos = y + 240;
+    for (let i = 0; i < sectionOffsets.length; i++) {
+      if (scrollPos >= sectionOffsets[i].top) {
+        current = sectionOffsets[i].id;
       }
-    });
-
-    document.querySelectorAll('.nav-link').forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-    });
+    }
 
     dockSectionItems.forEach((item) => {
       item.classList.toggle('active', item.getAttribute('data-dock-section') === current);
     });
   };
 
+  const handleScroll = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateOnScroll);
+    }
+  };
+
+  cacheLayoutMetrics();
+  window.addEventListener('resize', cacheLayoutMetrics, { passive: true });
   window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
+  updateOnScroll();
 
   // --- 2. Mobile Menu Drawer Toggle ---
   const closeMobileDrawerIfOpen = () => {
@@ -471,19 +488,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // B) 3D Mouse Tilt on Mockup (Desktop only)
+  // B) 3D Mouse Tilt on Mockup (Desktop only, rAF-throttled)
   if (mockupScene && phoneDevice && window.matchMedia('(min-width: 992px)').matches && !prefersReducedMotion) {
     const wrap = document.querySelector('.hero-mockup-wrap');
     if (wrap) {
+      let tiltRaf = null;
       wrap.addEventListener('mousemove', (e) => {
-        const rect = wrap.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
+        if (tiltRaf) return;
+        tiltRaf = requestAnimationFrame(() => {
+          tiltRaf = null;
+          const rect = wrap.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
 
-        const rotateY = (x / (rect.width / 2)) * 14 - 8;
-        const rotateX = -(y / (rect.height / 2)) * 14 + 6;
+          const rotateY = (x / (rect.width / 2)) * 12 - 8;
+          const rotateX = -(y / (rect.height / 2)) * 12 + 6;
 
-        phoneDevice.style.transform = `rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg) rotateZ(1deg)`;
+          phoneDevice.style.transform = `rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg) rotateZ(1deg)`;
+        });
       });
 
       wrap.addEventListener('mouseleave', () => {
