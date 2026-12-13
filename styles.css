@@ -1591,9 +1591,9 @@ html[data-theme="dark"] .phone-outer-frame {
 
 .macos-dock {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 8px 12px 10px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 14px;
   border-radius: 22px;
   background: var(--bg-dock);
   backdrop-filter: saturate(200%) blur(26px);
@@ -1693,13 +1693,17 @@ html[data-theme="dark"] .dock-icon-theme {
 }
 
 .dock-dot {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 4px;
   height: 4px;
   border-radius: 50%;
   background: var(--dock-dot-color);
-  margin-top: 4px;
   opacity: 0;
   transition: opacity 0.2s ease;
+  pointer-events: none;
 }
 
 .dock-item.active .dock-dot {
@@ -1708,15 +1712,20 @@ html[data-theme="dark"] .dock-icon-theme {
 
 .dock-separator {
   width: 1px;
-  height: 34px;
+  height: 32px;
   background: var(--border-strong);
-  margin: 0 2px 6px;
+  margin: 0 2px;
+  flex-shrink: 0;
 }
 
 .dock-minimized-tray {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+}
+
+.dock-minimized-tray:empty {
+  display: none;
 }
 
 .dock-item.dock-bounce {
