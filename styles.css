@@ -2237,15 +2237,6 @@ html[data-theme="dark"] .terms-tab-btn.active {
 }
 
 @media (max-width: 767px) {
-  .nav-links,
-  #navCtaBtn {
-    display: none;
-  }
-
-  .mobile-toggle {
-    display: inline-flex;
-  }
-
   .keynote-slide {
     padding: 4.5rem 0;
   }
